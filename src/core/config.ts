@@ -95,3 +95,23 @@ export const ROADS = {
   /** Spacing between lamp posts along roads (metres). */
   lampSpacing: 24,
 } as const;
+
+/** Added for world/districts: deterministic 60-lot layout in Repository Town and prop counts. */
+export const LOTS = {
+  /** Number of house lots generated in Repository Town. */
+  count: 60,
+  /** Side length of each square lot footprint (metres). */
+  size: 9.2,
+  /** Centre-to-centre grid spacing between adjacent lots (metres). */
+  pitch: 13,
+  /** Grid offsets from Repository Town centre along +X/-X and +Z/-Z (metres). */
+  offsets: [14, 27, 40, 53] as const,
+} as const;
+
+/** Added for world/districts: procedural foliage counts. */
+export const FOLIAGE = {
+  /** Number of instanced low-poly trees placed around the terrain. */
+  treeCount: 280,
+  /** Number of instanced low-poly boulders placed on hillsides. */
+  rockCount: 70,
+} as const;

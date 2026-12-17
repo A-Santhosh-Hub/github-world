@@ -15,6 +15,13 @@ const COLOR_MEADOW = new THREE.Color(0x73aa62);
 const COLOR_HIGHLAND = new THREE.Color(0x88996c);
 const COLOR_ROCK = new THREE.Color(0x7f858a);
 const COLOR_PEAK = new THREE.Color(0xa6adb2);
+const DISTRICT_TINTS: Record<string, THREE.Color> = {
+  arrival: new THREE.Color(0x78aa63),
+  profile: new THREE.Color(0x7ea466),
+  repos: new THREE.Color(0x699b60),
+  gallery: new THREE.Color(0x6f9972),
+  plaza: new THREE.Color(0x84aa68),
+};
 const tmpColor = new THREE.Color();
 
 let terrainMesh: THREE.Mesh | null = null;
@@ -84,6 +91,18 @@ function sampleTerrainColor(x: number, z: number, height: number, out: THREE.Col
   }
   if (height > 28) {
     out.lerp(COLOR_PEAK, smoothstep(28, 42, height));
+  }
+
+  for (let i = 0; i < DISTRICT_LIST.length; i++) {
+    const d = DISTRICT_LIST[i];
+    const dist = Math.hypot(x - d.x, z - d.z);
+    if (dist < d.radius + 10) {
+      const tint = DISTRICT_TINTS[d.id];
+      if (tint) {
+        const w = 1 - smoothstep(d.radius * 0.6, d.radius + 10, dist);
+        out.lerp(tint, w * 0.65);
+      }
+    }
   }
 }
 
