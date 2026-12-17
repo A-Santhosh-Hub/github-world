@@ -115,3 +115,31 @@ export const FOLIAGE = {
   /** Number of instanced low-poly boulders placed on hillsides. */
   rockCount: 70,
 } as const;
+
+/** Added for world/sky: day/night cycle, celestial orbit, fog, and player-following shadow frustum. */
+export const SKY = {
+  /** Duration of a full day/night cycle in real seconds (8 minutes). */
+  cycleSeconds: 480,
+  /** Initial normalized time of day in [0, 1) (0 = midnight, 0.25 = dawn, 0.5 = noon, 0.75 = dusk). */
+  initialTime: 0.38,
+  /** Normalized time of day when the 'dawn' event fires. */
+  dawnTime: 0.25,
+  /** Normalized time of day when the 'dusk' event fires. */
+  duskTime: 0.75,
+  /** Scrub rate (cycles per second) while holding debug keys [ or ]. */
+  scrubSpeed: 0.14,
+  /** Orbit radius of sun, moon, and stars around the camera (metres). */
+  orbitRadius: 620,
+  /** Radius of the gradient sky dome (metres). */
+  domeRadius: 700,
+  /** Number of stars rendered on the night sky sphere. */
+  starCount: 900,
+  /** Fog start distance (metres). */
+  fogNear: 130,
+  /** Fog end distance (metres) — hides outer terrain edges seamlessly. */
+  fogFar: 360,
+  /** Half-extent (metres) of the directional shadow camera centred on the player. */
+  shadowRange: 38,
+  /** Square shadow map resolution (pixels). */
+  shadowMapSize: 2048,
+} as const;
