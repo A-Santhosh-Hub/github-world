@@ -4,8 +4,9 @@
  */
 import * as THREE from 'three';
 import type { Context } from '../core/context';
-import { DISTRICTS, TERRAIN } from '../core/config';
+import { DISTRICTS, ROADS, TERRAIN } from '../core/config';
 import { fbm2D, smoothstep } from './noise';
+import { getDistanceToRoad } from './roads';
 
 const DISTRICT_LIST = Object.values(DISTRICTS);
 
@@ -18,8 +19,8 @@ const tmpColor = new THREE.Color();
 
 let terrainMesh: THREE.Mesh | null = null;
 
-/** Computes the flatness factor [0 = flat district, 1 = full terrain] at (x, z). */
-function getDistrictMask(x: number, z: number): number {
+/** Computes the flatness factor [0 = flat district/road, 1 = full terrain] at (x, z). */
+function getFlatMask(x: number, z: number): number {
   let mask = 1;
   for (let i = 0; i < DISTRICT_LIST.length; i++) {
     const d = DISTRICT_LIST[i];
@@ -29,7 +30,11 @@ function getDistrictMask(x: number, z: number): number {
     const localMask = smoothstep(d.radius, d.radius + TERRAIN.districtBlendWidth, dist);
     if (localMask < mask) mask = localMask;
   }
-  return mask;
+
+  const roadEdge = ROADS.halfWidth + ROADS.sidewalkWidth;
+  const roadDist = getDistanceToRoad(x, z);
+  const roadMask = smoothstep(roadEdge, roadEdge + ROADS.terrainBlendWidth, roadDist);
+  return Math.min(mask, roadMask);
 }
 
 /**
@@ -37,12 +42,12 @@ function getDistrictMask(x: number, z: number): number {
  * Flat districts and roads sit at Y = 0; hills rise outside them.
  */
 export function getHeightAt(x: number, z: number): number {
-  const districtMask = getDistrictMask(x, z);
+  const flatMask = getFlatMask(x, z);
 
   // Rolling interior hills
   const n = fbm2D(x * 0.011, z * 0.011, TERRAIN.seed, 4);
   const hillBase = Math.max(0, n - 0.34) / 0.66;
-  const interior = Math.pow(hillBase, 1.35) * TERRAIN.interiorHillHeight * districtMask;
+  const interior = Math.pow(hillBase, 1.35) * TERRAIN.interiorHillHeight * flatMask;
 
   // Perimeter mountain ring outside the 400 m playable boundary
   const edgeDist = Math.max(Math.abs(x), Math.abs(z));
@@ -53,7 +58,18 @@ export function getHeightAt(x: number, z: number): number {
   const ridge = 1 - Math.abs(ridgeRaw * 2 - 1);
   const rimHeight = (TERRAIN.rimHeight + ridge * TERRAIN.rimNoiseHeight) * rimMask;
 
-  return Math.max(interior, rimHeight * Math.max(districtMask, rimMask * 0.85));
+  return Math.max(interior, rimHeight * Math.max(flatMask, rimMask * 0.85));
+}
+
+/** Slightly depresses terrain vertices directly beneath road asphalt to eliminate z-fighting. */
+function getMeshVertexHeight(x: number, z: number): number {
+  const base = getHeightAt(x, z);
+  const roadDist = getDistanceToRoad(x, z);
+  if (roadDist <= ROADS.halfWidth + ROADS.sidewalkWidth * 0.5) {
+    const bedFactor = 1 - smoothstep(ROADS.halfWidth + 0.3, ROADS.halfWidth + ROADS.sidewalkWidth * 0.5, roadDist);
+    return base + ROADS.bedDepth * bedFactor;
+  }
+  return base;
 }
 
 function sampleTerrainColor(x: number, z: number, height: number, out: THREE.Color): void {
@@ -107,7 +123,7 @@ function buildTerrainGeometry(): THREE.BufferGeometry {
     for (let ix = 0; ix <= segs; ix++) {
       const x = -half + ix * step;
       const idx = iz * cols + ix;
-      const y = getHeightAt(x, z);
+      const y = getMeshVertexHeight(x, z);
 
       positions[idx * 3] = x;
       positions[idx * 3 + 1] = y;

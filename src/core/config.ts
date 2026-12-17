@@ -75,3 +75,23 @@ export const TERRAIN = {
   /** Additional noise amplitude (metres) on the perimeter ridges. */
   rimNoiseHeight: 16,
 } as const;
+
+/** Added for world/roads: ring road, district spokes, sidewalks, and street lamps. */
+export const ROADS = {
+  /** Half-width of the asphalt carriageway (metres). */
+  halfWidth: 3.5,
+  /** Width of each sidewalk flanking the road (metres). */
+  sidewalkWidth: 2.0,
+  /** Radius of circular asphalt hubs at intersections (metres). */
+  hubRadius: 5.2,
+  /** Top elevation of asphalt road surface (metres). */
+  surfaceY: 0.02,
+  /** Top elevation of sidewalks (metres). */
+  sidewalkY: 0.1,
+  /** Depressed terrain bed elevation under road asphalt to prevent z-fighting (metres). */
+  bedDepth: -0.06,
+  /** Smooth terrain blend width outside the sidewalk edge (metres). */
+  terrainBlendWidth: 10,
+  /** Spacing between lamp posts along roads (metres). */
+  lampSpacing: 24,
+} as const;
