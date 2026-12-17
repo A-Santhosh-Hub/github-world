@@ -1,7 +1,1322 @@
 [
-  {"id":1,"name":"neural-notes","description":"Sample: note-taking app with ML tagging","languages":[{"name":"Python","bytes":84000},{"name":"TypeScript","bytes":22000}],"stars":42,"createdAt":"2023-02-11T09:00:00Z","pushedAt":"2025-09-01T12:00:00Z","homepage":"https://example.com/neural-notes","htmlUrl":"https://github.com/A-Santhosh-Hub/neural-notes"},
-  {"id":2,"name":"pixel-forge","description":"Sample: browser sprite editor","languages":[{"name":"TypeScript","bytes":120000},{"name":"CSS","bytes":9000}],"stars":17,"createdAt":"2023-08-20T10:30:00Z","pushedAt":"2025-06-14T08:15:00Z","homepage":null,"htmlUrl":"https://github.com/A-Santhosh-Hub/pixel-forge"},
-  {"id":3,"name":"rust-raytracer","description":"Sample: tiny CPU ray tracer","languages":[{"name":"Rust","bytes":56000}],"stars":8,"createdAt":"2024-01-05T14:00:00Z","pushedAt":"2024-03-02T18:40:00Z","homepage":null,"htmlUrl":"https://github.com/A-Santhosh-Hub/rust-raytracer"},
-  {"id":4,"name":"dotfiles","description":null,"languages":[{"name":"Shell","bytes":6400},{"name":"Lua","bytes":11200}],"stars":2,"createdAt":"2022-05-30T07:00:00Z","pushedAt":"2025-11-20T21:00:00Z","homepage":null,"htmlUrl":"https://github.com/A-Santhosh-Hub/dotfiles"},
-  {"id":5,"name":"campus-bus-tracker","description":"Sample: live bus map for a college campus","languages":[{"name":"JavaScript","bytes":47000},{"name":"HTML","bytes":8000},{"name":"CSS","bytes":5000}],"stars":23,"createdAt":"2024-06-12T11:00:00Z","pushedAt":"2025-02-10T16:20:00Z","homepage":"https://example.com/bus","htmlUrl":"https://github.com/A-Santhosh-Hub/campus-bus-tracker"}
+  {
+    "id": 836731552,
+    "name": "First",
+    "description": null,
+    "languages": [],
+    "stars": 14,
+    "createdAt": "2024-08-01T12:49:40Z",
+    "pushedAt": "2025-08-04T18:28:04Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/First"
+  },
+  {
+    "id": 836733923,
+    "name": "java-solutions",
+    "description": null,
+    "languages": [
+      {
+        "name": "Java",
+        "bytes": 32179
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2024-08-01T12:55:43Z",
+    "pushedAt": "2026-07-09T14:22:01Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/java-solutions"
+  },
+  {
+    "id": 943423917,
+    "name": "java-input",
+    "description": null,
+    "languages": [
+      {
+        "name": "Java",
+        "bytes": 6618
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-03-05T17:25:47Z",
+    "pushedAt": "2025-08-07T18:03:38Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/java-input"
+  },
+  {
+    "id": 944015009,
+    "name": "JAVA",
+    "description": null,
+    "languages": [
+      {
+        "name": "Roff",
+        "bytes": 11142
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-03-06T16:36:20Z",
+    "pushedAt": "2025-08-07T17:46:10Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/JAVA"
+  },
+  {
+    "id": 950784011,
+    "name": "HTML",
+    "description": null,
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 4787592
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 347672
+      },
+      {
+        "name": "CSS",
+        "bytes": 105546
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-03-18T17:20:54Z",
+    "pushedAt": "2026-12-12T13:57:07Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/HTML"
+  },
+  {
+    "id": 950813382,
+    "name": "PYTHON",
+    "description": null,
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 1618412
+      },
+      {
+        "name": "HTML",
+        "bytes": 50782
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 40039
+      },
+      {
+        "name": "C#",
+        "bytes": 24627
+      },
+      {
+        "name": "CSS",
+        "bytes": 8074
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 3020
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 2263
+      },
+      {
+        "name": "Shell",
+        "bytes": 1778
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-03-18T18:12:25Z",
+    "pushedAt": "2026-11-30T15:33:28Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/PYTHON"
+  },
+  {
+    "id": 953145779,
+    "name": "Number-Program-In-Java",
+    "description": null,
+    "languages": [],
+    "stars": 15,
+    "createdAt": "2025-03-22T17:12:16Z",
+    "pushedAt": "2025-07-13T17:18:17Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Number-Program-In-Java"
+  },
+  {
+    "id": 957564575,
+    "name": "Blender-3D-modeling-Software-",
+    "description": null,
+    "languages": [],
+    "stars": 14,
+    "createdAt": "2025-03-30T17:16:37Z",
+    "pushedAt": "2025-06-02T17:38:14Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Blender-3D-modeling-Software-"
+  },
+  {
+    "id": 973720515,
+    "name": "College-Projects",
+    "description": null,
+    "languages": [],
+    "stars": 14,
+    "createdAt": "2025-04-27T15:44:39Z",
+    "pushedAt": "2025-04-27T15:47:01Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/College-Projects"
+  },
+  {
+    "id": 974325670,
+    "name": "Java-Project-Application",
+    "description": null,
+    "languages": [
+      {
+        "name": "Java",
+        "bytes": 66323
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-04-28T15:48:08Z",
+    "pushedAt": "2025-07-27T15:13:37Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Java-Project-Application"
+  },
+  {
+    "id": 976757891,
+    "name": "IEEE-Conference-Paper-2025-",
+    "description": "My own developed IEEE conference paper ( Not For all User's )",
+    "languages": [],
+    "stars": 15,
+    "createdAt": "2025-05-02T17:37:19Z",
+    "pushedAt": "2026-04-16T14:35:16Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/IEEE-Conference-Paper-2025-"
+  },
+  {
+    "id": 981509205,
+    "name": "Java_Script.js",
+    "description": null,
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 1253
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-05-11T09:19:22Z",
+    "pushedAt": "2025-05-11T10:31:55Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Java_Script.js"
+  },
+  {
+    "id": 995568596,
+    "name": "WEB_PROJECT",
+    "description": null,
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 778549
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 170694
+      },
+      {
+        "name": "CSS",
+        "bytes": 91161
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 84195
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-06-03T17:21:17Z",
+    "pushedAt": "2026-07-03T15:53:25Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/WEB_PROJECT"
+  },
+  {
+    "id": 1002509198,
+    "name": "WEB_APPLICATION-S",
+    "description": null,
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 8503145
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 747669
+      },
+      {
+        "name": "CSS",
+        "bytes": 426191
+      },
+      {
+        "name": "Python",
+        "bytes": 72808
+      },
+      {
+        "name": "PHP",
+        "bytes": 48710
+      },
+      {
+        "name": "SCSS",
+        "bytes": 23218
+      },
+      {
+        "name": "Hack",
+        "bytes": 6338
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1550
+      },
+      {
+        "name": "C#",
+        "bytes": 487
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-06-15T16:14:53Z",
+    "pushedAt": "2026-12-11T16:54:26Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/WEB_APPLICATION-S"
+  },
+  {
+    "id": 1011378824,
+    "name": "Contact-Us",
+    "description": "Contact",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 85582
+      },
+      {
+        "name": "CSS",
+        "bytes": 60547
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 57573
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-06-30T18:12:18Z",
+    "pushedAt": "2026-10-08T14:46:30Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Contact-Us"
+  },
+  {
+    "id": 1013899380,
+    "name": "My-Blender-3D-Models",
+    "description": "Blender 3D Models",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 99167
+      },
+      {
+        "name": "CSS",
+        "bytes": 2539
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 2094
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-07-04T16:51:43Z",
+    "pushedAt": "2026-05-22T17:00:42Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/My-Blender-3D-Models"
+  },
+  {
+    "id": 1038634438,
+    "name": "image-converter-web",
+    "description": "Image Converter",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 7157
+      },
+      {
+        "name": "HTML",
+        "bytes": 4390
+      },
+      {
+        "name": "CSS",
+        "bytes": 1817
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-08-15T15:00:57Z",
+    "pushedAt": "2025-08-15T15:44:15Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/image-converter-web"
+  },
+  {
+    "id": 1041263566,
+    "name": "in",
+    "description": "Portfolio",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 3021110
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 169878
+      },
+      {
+        "name": "CSS",
+        "bytes": 142052
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-08-20T08:21:44Z",
+    "pushedAt": "2026-11-09T17:05:21Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/in"
+  },
+  {
+    "id": 1044499743,
+    "name": "OS",
+    "description": null,
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 156744
+      },
+      {
+        "name": "CSS",
+        "bytes": 2430
+      },
+      {
+        "name": "Nix",
+        "bytes": 1280
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 135
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-08-25T19:23:52Z",
+    "pushedAt": "2025-08-25T20:26:29Z",
+    "homepage": "https://os-hazel.vercel.app",
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/OS"
+  },
+  {
+    "id": 1044509252,
+    "name": "QRCodeSecure",
+    "description": null,
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 172739
+      },
+      {
+        "name": "HTML",
+        "bytes": 47474
+      },
+      {
+        "name": "CSS",
+        "bytes": 2440
+      },
+      {
+        "name": "Nix",
+        "bytes": 1280
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 135
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-08-25T19:44:27Z",
+    "pushedAt": "2026-01-31T17:39:32Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/QRCodeSecure"
+  },
+  {
+    "id": 1045104554,
+    "name": "Android_Application",
+    "description": null,
+    "languages": [
+      {
+        "name": "Kotlin",
+        "bytes": 1009696
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 470921
+      },
+      {
+        "name": "HTML",
+        "bytes": 425114
+      },
+      {
+        "name": "Java",
+        "bytes": 170028
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 12976
+      },
+      {
+        "name": "Python",
+        "bytes": 12967
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 2723
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 231
+      },
+      {
+        "name": "CSS",
+        "bytes": 23
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-08-26T16:56:33Z",
+    "pushedAt": "2026-12-03T16:54:28Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Android_Application"
+  },
+  {
+    "id": 1045826451,
+    "name": "SkillPlan",
+    "description": null,
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 176276
+      },
+      {
+        "name": "CSS",
+        "bytes": 3018
+      },
+      {
+        "name": "Nix",
+        "bytes": 1280
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 135
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-08-27T19:10:30Z",
+    "pushedAt": "2025-08-28T10:30:19Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SkillPlan"
+  },
+  {
+    "id": 1047048406,
+    "name": "Project-AURA",
+    "description": " Audio Visualizer",
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 60025
+      },
+      {
+        "name": "HTML",
+        "bytes": 1570
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2025-08-29T16:49:51Z",
+    "pushedAt": "2026-05-12T16:20:24Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Project-AURA"
+  },
+  {
+    "id": 1117564095,
+    "name": "Santhosh_2026",
+    "description": null,
+    "languages": [
+      {
+        "name": "TypeScript",
+        "bytes": 54623
+      },
+      {
+        "name": "CSS",
+        "bytes": 1242
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 622
+      }
+    ],
+    "stars": 14,
+    "createdAt": "2025-12-16T13:45:49Z",
+    "pushedAt": "2026-02-05T18:12:37Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Santhosh_2026"
+  },
+  {
+    "id": 1117619472,
+    "name": "Text-to-all-Text",
+    "description": "Text to all Text",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 66626
+      },
+      {
+        "name": "TypeScript",
+        "bytes": 25113
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2025-12-16T15:14:19Z",
+    "pushedAt": "2026-07-04T15:01:37Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Text-to-all-Text"
+  },
+  {
+    "id": 1162704559,
+    "name": "SanHub",
+    "description": "GitHub X SanStudio ",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 190755
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2026-02-20T15:39:19Z",
+    "pushedAt": "2026-06-16T16:07:11Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanHub"
+  },
+  {
+    "id": 1164854605,
+    "name": "GUVI-Task",
+    "description": "GUVI-Task",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 8703
+      },
+      {
+        "name": "PHP",
+        "bytes": 7918
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 6698
+      },
+      {
+        "name": "CSS",
+        "bytes": 1566
+      },
+      {
+        "name": "Dockerfile",
+        "bytes": 704
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2026-02-23T15:00:53Z",
+    "pushedAt": "2026-05-07T12:01:19Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/GUVI-Task"
+  },
+  {
+    "id": 1165914424,
+    "name": "SanStudio-Meet",
+    "description": "Zoom-like meeting web app with role-based access control.",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 244558
+      },
+      {
+        "name": "CSS",
+        "bytes": 18840
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1376
+      },
+      {
+        "name": "HTML",
+        "bytes": 843
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2026-02-24T17:20:42Z",
+    "pushedAt": "2026-02-28T15:36:33Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanStudio-Meet"
+  },
+  {
+    "id": 1172398192,
+    "name": "Santhosh-dev-toolkit-Python-GUI-Application-",
+    "description": "SanStudio Web Tools – A collection of HTML, CSS, and JavaScript projects along with useful developer tools and converted .exe applications created by Santhosh.",
+    "languages": [
+      {
+        "name": "TeX",
+        "bytes": 1142249
+      },
+      {
+        "name": "HTML",
+        "bytes": 345559
+      },
+      {
+        "name": "Python",
+        "bytes": 5106
+      },
+      {
+        "name": "Shell",
+        "bytes": 1874
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1525
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2026-03-04T09:07:40Z",
+    "pushedAt": "2026-03-04T10:45:00Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Santhosh-dev-toolkit-Python-GUI-Application-"
+  },
+  {
+    "id": 1173579618,
+    "name": "HTML-to-EXE-Converter-Tool-",
+    "description": "HTML to EXE Converter Tool  using Python",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 30077
+      },
+      {
+        "name": "HTML",
+        "bytes": 5105
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 764
+      }
+    ],
+    "stars": 16,
+    "createdAt": "2026-03-05T14:23:04Z",
+    "pushedAt": "2026-03-05T14:42:05Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/HTML-to-EXE-Converter-Tool-"
+  },
+  {
+    "id": 1174578613,
+    "name": "Python-App-to-EXE-Converter",
+    "description": "A simple tool to convert Python scripts into standalone Windows .exe applications with automatic dependency and asset packaging.",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 32800
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 5782
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2026-03-06T15:51:05Z",
+    "pushedAt": "2026-03-06T15:52:59Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Python-App-to-EXE-Converter"
+  },
+  {
+    "id": 1176123668,
+    "name": "HTML_to_APK_Converter-Using-Python-",
+    "description": "HTML_to_APK_Converter Using Python ",
+    "languages": [
+      {
+        "name": "C++",
+        "bytes": 385950
+      },
+      {
+        "name": "Python",
+        "bytes": 153841
+      },
+      {
+        "name": "Java",
+        "bytes": 91320
+      },
+      {
+        "name": "HTML",
+        "bytes": 81274
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 6026
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 2658
+      },
+      {
+        "name": "CMake",
+        "bytes": 1079
+      },
+      {
+        "name": "VBScript",
+        "bytes": 740
+      },
+      {
+        "name": "C",
+        "bytes": 338
+      },
+      {
+        "name": "Shell",
+        "bytes": 240
+      }
+    ],
+    "stars": 17,
+    "createdAt": "2026-03-08T16:45:45Z",
+    "pushedAt": "2026-12-08T23:21:22Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/HTML_to_APK_Converter-Using-Python-"
+  },
+  {
+    "id": 1182275544,
+    "name": "NPM_to_EXE_Converter-Using-Python",
+    "description": "NPM_to_EXE_Converter-Using-Python",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 34925
+      },
+      {
+        "name": "Python",
+        "bytes": 29073
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 26798
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 5745
+      },
+      {
+        "name": "Shell",
+        "bytes": 1348
+      }
+    ],
+    "stars": 15,
+    "createdAt": "2026-03-15T09:42:02Z",
+    "pushedAt": "2026-03-16T10:52:27Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/NPM_to_EXE_Converter-Using-Python"
+  },
+  {
+    "id": 1183255909,
+    "name": "A-Santhosh-Hub",
+    "description": "About Me",
+    "languages": [],
+    "stars": 16,
+    "createdAt": "2026-03-16T12:32:31Z",
+    "pushedAt": "2026-09-30T16:36:51Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/A-Santhosh-Hub"
+  },
+  {
+    "id": 1193886690,
+    "name": "HTML_to_EXE_Converter-Using-Python",
+    "description": "HTML_to_EXE_Converter-Using-Python ",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 102367
+      },
+      {
+        "name": "CSS",
+        "bytes": 3290
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 3220
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 2038
+      },
+      {
+        "name": "HTML",
+        "bytes": 2000
+      }
+    ],
+    "stars": 12,
+    "createdAt": "2026-03-27T17:24:52Z",
+    "pushedAt": "2026-03-28T16:38:56Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/HTML_to_EXE_Converter-Using-Python"
+  },
+  {
+    "id": 1195487291,
+    "name": "Software-s",
+    "description": null,
+    "languages": [],
+    "stars": 10,
+    "createdAt": "2026-03-29T18:15:00Z",
+    "pushedAt": "2026-05-12T16:17:42Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Software-s"
+  },
+  {
+    "id": 1199768275,
+    "name": "windows-desktop-apps",
+    "description": "Collection of Windows desktop applications developed using C# (.NET Windows Forms), including calculators, business tools, utilities, and productivity software.",
+    "languages": [
+      {
+        "name": "C#",
+        "bytes": 7321
+      }
+    ],
+    "stars": 9,
+    "createdAt": "2026-04-02T17:30:06Z",
+    "pushedAt": "2026-04-08T15:20:54Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/windows-desktop-apps"
+  },
+  {
+    "id": 1215227891,
+    "name": "Java-GUI-Learning-2026",
+    "description": "My Java GUI learning journey (2026) — includes Swing practice programs, layout experiments, event handling examples, and mini desktop applications.",
+    "languages": [
+      {
+        "name": "Java",
+        "bytes": 2860
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-04-19T16:42:23Z",
+    "pushedAt": "2026-04-20T18:46:50Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Java-GUI-Learning-2026"
+  },
+  {
+    "id": 1286287269,
+    "name": "HTML_to_APK_Converter-Using-Python",
+    "description": "HTML to APK Converter v4.3 — Transform Any Website into an Android App in Minutes!",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 99590
+      },
+      {
+        "name": "HTML",
+        "bytes": 22267
+      },
+      {
+        "name": "Shell",
+        "bytes": 2117
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1749
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-07-01T16:15:11Z",
+    "pushedAt": "2026-07-06T15:32:53Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/HTML_to_APK_Converter-Using-Python"
+  },
+  {
+    "id": 1346276734,
+    "name": "Full-Stack",
+    "description": "Full-Stack",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 123382
+      },
+      {
+        "name": "CSS",
+        "bytes": 41171
+      },
+      {
+        "name": "HTML",
+        "bytes": 7283
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-08-25T15:03:48Z",
+    "pushedAt": "2026-08-31T15:56:39Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Full-Stack"
+  },
+  {
+    "id": 1353672150,
+    "name": "Android-APP-s",
+    "description": "SanAPP's",
+    "languages": [],
+    "stars": 5,
+    "createdAt": "2026-09-01T14:32:31Z",
+    "pushedAt": "2026-10-11T15:11:18Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Android-APP-s"
+  },
+  {
+    "id": 1378543294,
+    "name": "Automation-Toolkit",
+    "description": "SanAutomation is a collection of automation tools and utilities developed by SanStudio to simplify repetitive tasks, improve productivity, and create smarter workflows.",
+    "languages": [
+      {
+        "name": "C#",
+        "bytes": 11961
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-09-20T16:26:29Z",
+    "pushedAt": "2026-09-29T14:59:16Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Automation-Toolkit"
+  },
+  {
+    "id": 1428421796,
+    "name": "sanflix-netflix-clone",
+    "description": "SANFLIX — A lightweight self-hosted personal media streaming server with a Netflix-style cinematic glass UI, HLS adaptive streaming, YouTube integration, and WebRTC P2P sharing.",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 373690
+      },
+      {
+        "name": "Python",
+        "bytes": 302683
+      },
+      {
+        "name": "CSS",
+        "bytes": 91998
+      },
+      {
+        "name": "HTML",
+        "bytes": 54172
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1205
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-10-21T13:25:56Z",
+    "pushedAt": "2026-10-23T03:06:02Z",
+    "homepage": "https://a-santhosh-hub.github.io/in/",
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/sanflix-netflix-clone"
+  },
+  {
+    "id": 1429930043,
+    "name": "mobile-key-one-keymapper",
+    "description": "Play Android mobile games on PC with keyboard & mouse using your real phone over USB, no emulator. Key mapping, mouse-look aiming, drag-and-drop editor. scrcpy-based, Python + PySide6.",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 1638230
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 61
+      }
+    ],
+    "stars": 8,
+    "createdAt": "2026-10-22T15:28:09Z",
+    "pushedAt": "2026-10-22T15:31:28Z",
+    "homepage": "https://a-santhosh-hub.github.io/in/",
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/mobile-key-one-keymapper"
+  },
+  {
+    "id": 1433065161,
+    "name": "sanwes-zoom-clone",
+    "description": "Self-hosted Zoom clone & Zoom alternative (WebRTC + LiveKit): video meetings, screen share, polls, breakout rooms, recording, class automation, plus a Game Hub where viewers can play your game with keyboard, gamepad or a phone touch controller",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 596271
+      },
+      {
+        "name": "CSS",
+        "bytes": 82182
+      },
+      {
+        "name": "HTML",
+        "bytes": 76288
+      },
+      {
+        "name": "C#",
+        "bytes": 24659
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 20865
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 5831
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-10-25T10:15:59Z",
+    "pushedAt": "2026-12-11T07:55:38Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/sanwes-zoom-clone"
+  },
+  {
+    "id": 1434497621,
+    "name": "CallMind",
+    "description": "Android call companion and phone app built with Kotlin and Jetpack Compose: post-call notes, reminders, quick replies, call blocking, plus a full dialer and in-call screen. Private and offline.",
+    "languages": [
+      {
+        "name": "Kotlin",
+        "bytes": 595300
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-10-26T14:29:45Z",
+    "pushedAt": "2026-10-29T14:34:48Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/CallMind"
+  },
+  {
+    "id": 1435835648,
+    "name": "SanStudio-Remote-Files",
+    "description": "SanStudio-Remote-Files",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 39048
+      },
+      {
+        "name": "Python",
+        "bytes": 24535
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 6413
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 3011
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 544
+      },
+      {
+        "name": "Shell",
+        "bytes": 349
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-10-27T14:22:35Z",
+    "pushedAt": "2026-10-27T14:25:31Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanStudio-Remote-Files"
+  },
+  {
+    "id": 1450002091,
+    "name": "SanStudio-Swarm-Rebuild-LiveBuild",
+    "description": "Turn any HTML website into a live build show.** Drop your HTML file into a small desktop app, and get back a new file with an animated intro inside it. A swarm of cursors builds your page in front of your visitors, then fades into the real website",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 125928
+      },
+      {
+        "name": "Python",
+        "bytes": 31318
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 627
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-11-08T05:28:59Z",
+    "pushedAt": "2026-11-08T05:30:19Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanStudio-Swarm-Rebuild-LiveBuild"
+  },
+  {
+    "id": 1471893531,
+    "name": "SanDen-Continuity-Hub",
+    "description": "Zero-cloud Android & native Windows (.NET WPF) LAN mesh hub & private .nomedia vault — SHA-256 deduplication, zero-copy file sharing, offline catch-up sync, and 1-on-1 private device chat over local Wi-Fi or USB.",
+    "languages": [
+      {
+        "name": "Kotlin",
+        "bytes": 760217
+      },
+      {
+        "name": "C#",
+        "bytes": 319351
+      },
+      {
+        "name": "HTML",
+        "bytes": 14573
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 738
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-11-25T14:28:18Z",
+    "pushedAt": "2026-12-07T14:37:01Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanDen-Continuity-Hub"
+  },
+  {
+    "id": 1474739671,
+    "name": "SanPrint",
+    "description": "Free, self-hosted print shop ordering system. Customers scan a QR, upload files, pick options and pay by UPI; shopkeepers get a live print queue",
+    "languages": [
+      {
+        "name": "Python",
+        "bytes": 75524
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 54440
+      },
+      {
+        "name": "HTML",
+        "bytes": 51629
+      },
+      {
+        "name": "CSS",
+        "bytes": 24466
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 984
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-11-27T17:45:59Z",
+    "pushedAt": "2026-11-29T15:09:01Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanPrint"
+  },
+  {
+    "id": 1484853418,
+    "name": "sanserver-upload",
+    "description": "High-speed resumable file & folder upload server (FastAPI + Vanilla JS) with Win32 NTFS sparse I/O, adaptive multi-stream transfers, real-time SSE dashboard, blind channel isolation, and passcode-locked admin vault.",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "bytes": 111253
+      },
+      {
+        "name": "Python",
+        "bytes": 74592
+      },
+      {
+        "name": "CSS",
+        "bytes": 37444
+      },
+      {
+        "name": "HTML",
+        "bytes": 23590
+      },
+      {
+        "name": "Shell",
+        "bytes": 1301
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 1205
+      }
+    ],
+    "stars": 5,
+    "createdAt": "2026-12-05T16:02:20Z",
+    "pushedAt": "2026-12-06T23:18:23Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/sanserver-upload"
+  },
+  {
+    "id": 1489257082,
+    "name": "alp-connect",
+    "description": "Official ALP Connect Android APK release portal, teacher referral launcher (?ref=), live UI screenshots, and build completion tracker by Santhosh A.",
+    "languages": [
+      {
+        "name": "HTML",
+        "bytes": 64067
+      },
+      {
+        "name": "CSS",
+        "bytes": 32757
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 10772
+      }
+    ],
+    "stars": 1,
+    "createdAt": "2026-12-09T01:55:00Z",
+    "pushedAt": "2026-12-10T09:44:19Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/alp-connect"
+  },
+  {
+    "id": 1494995133,
+    "name": "Low-Spec-Forge",
+    "description": "Play high-graphics offline PC games smoothly on low- and mid-spec hardware.",
+    "languages": [
+      {
+        "name": "Rust",
+        "bytes": 345667
+      },
+      {
+        "name": "HTML",
+        "bytes": 24465
+      },
+      {
+        "name": "HLSL",
+        "bytes": 8259
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 5230
+      },
+      {
+        "name": "Batchfile",
+        "bytes": 455
+      }
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-13T12:23:54Z",
+    "pushedAt": "2026-12-16T02:51:14Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/Low-Spec-Forge"
+  },
+  {
+    "id": 1500461772,
+    "name": "SanFile-Manager-Android-Rust",
+    "description": "High-speed native Android File Manager powered by Rust (Rayon), OpenGL ES 3.1 GPU Compute, AGSL Shaders, and Jetpack Compose.",
+    "languages": [
+      {
+        "name": "Kotlin",
+        "bytes": 289204
+      },
+      {
+        "name": "Rust",
+        "bytes": 125457
+      },
+      {
+        "name": "PowerShell",
+        "bytes": 2939
+      },
+      {
+        "name": "Shell",
+        "bytes": 2104
+      }
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-17T09:46:55Z",
+    "pushedAt": "2026-12-17T09:59:11Z",
+    "homepage": null,
+    "htmlUrl": "https://github.com/A-Santhosh-Hub/SanFile-Manager-Android-Rust"
+  }
 ]
