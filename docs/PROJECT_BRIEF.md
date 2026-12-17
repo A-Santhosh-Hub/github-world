@@ -30,7 +30,7 @@ public/data/       repos.json (snapshot data)
 ## Data contract
 `public/data/repos.json` is an array of `Repo` (see `src/data/types.ts`):
 `id, name, description|null, languages[{name,bytes}], stars, createdAt, pushedAt (ISO), homepage|null, htmlUrl`.
-Loaded once at boot into `ctx.repos`. Placeholder data currently has 5 fake repos.
+Loaded once at boot into `ctx.repos`. The snapshot contains public, non-fork repositories and is refreshed at deploy time, with the committed copy available as a fallback.
 
 ## Coding rules
 1. Small modules, one responsibility each.

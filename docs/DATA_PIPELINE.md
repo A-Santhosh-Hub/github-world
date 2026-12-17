@@ -10,9 +10,10 @@ An API error leaves the existing `public/data/repos.json` intact and exits with 
 
 ## GitHub Actions
 
-Once the workflow is on the default branch, it runs every six hours at minute 17 UTC, on manual dispatch, and on pushes to `main`.
-It uses the built-in `GITHUB_TOKEN` and commits and pushes only `public/data/repos.json` to `main` when the file changes.
-Automated pushes using this token do not trigger the Pages deployment workflow.
+The Pages workflow runs on pushes to `main`, on manual dispatch, and every six hours on the default branch.
+Each deployment attempts to refresh `public/data/repos.json` before building. The fetch step uses the built-in `GITHUB_TOKEN` to read public repository data.
+If the fetch fails, the build and deployment continue with the committed `public/data/repos.json` as the fallback.
+GitHub disables scheduled workflows in public repositories after 60 days without repository activity. [GitHub Actions schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 ## Site usage
 
