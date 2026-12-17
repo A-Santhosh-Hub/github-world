@@ -236,3 +236,70 @@ export const HUD = {
   /** Minimap edge length in CSS pixels. */
   minimapSize: 176,
 } as const;
+
+/** Added for world/houses: size tiers, age thresholds, and language color palette. */
+export const HOUSES = {
+  /** Repos strictly below this total byte count render as 1-floor small houses. */
+  smallMaxBytes: 40_000,
+  /** Repos below this total byte count (and >= smallMaxBytes) render as 2-floor medium houses; >= renders as 3-floor large. */
+  mediumMaxBytes: 400_000,
+  /** Repos not pushed for more than this many days look weathered. */
+  weatheredDays: 365,
+  /** Repos pushed within this many days display a recently-active flag/scaffold detail. */
+  activeDays: 14,
+  /** Top-language roof & trim palette (hex colors). */
+  languageColors: {
+    JavaScript: 0xe6c23c,
+    TypeScript: 0x3b82c4,
+    Python: 0x4584b6,
+    HTML: 0xd9623b,
+    CSS: 0x4c7ec4,
+    SCSS: 0xc26391,
+    Java: 0xc95b42,
+    Kotlin: 0x8b63d6,
+    'C++': 0x4b74b8,
+    C: 0x5f748c,
+    'C#': 0x6f55b8,
+    PHP: 0x6e78b5,
+    Rust: 0xb86644,
+    Go: 0x38a3b8,
+    Dart: 0x3498c9,
+    Swift: 0xe06943,
+    Ruby: 0xb84049,
+    Shell: 0x5ca365,
+    PowerShell: 0x3c6da8,
+    Roff: 0x9b7958,
+    HLSL: 0x7a65c4,
+    TeX: 0x4a8c76,
+    Dockerfile: 0x3888c4,
+    default: 0x7d8a96,
+  } as Record<string, number>,
+} as const;
+
+/** Added for world/districts & world/houses: static prop collider limits and radii. */
+export const COLLIDERS = {
+  /** Maximum number of tree circle colliders registered (prefers trees near roads/pads). */
+  maxTreeColliders: 300,
+  /** Base trunk circle collider radius (multiplied by tree scale). */
+  treeRadius: 0.38,
+  /** Circle collider radius for each Arrival Gate stone pillar. */
+  gatePillarRadius: 0.95,
+} as const;
+
+/** Added for world/arrival: "new resident arrives" animation timings and storage key. */
+export const ARRIVAL = {
+  /** Repos created within this many days count as new arrivals. */
+  recentDays: 14,
+  /** localStorage key recording the visitor's last visit timestamp. */
+  storageKey: 'github-world:last-visit',
+  /** Seconds for the moving truck to drive along the road to the lot. */
+  truckDuration: 3.0,
+  /** Seconds for the new house to grow from ground to full scale. */
+  growDuration: 1.3,
+  /** Seconds for the instanced sparkle burst. */
+  sparkleDuration: 1.6,
+  /** Seconds the "New resident" sign remains visible above the house. */
+  signDuration: 8.0,
+  /** Number of instanced sparkle particles per burst. */
+  sparkleCount: 36,
+} as const;

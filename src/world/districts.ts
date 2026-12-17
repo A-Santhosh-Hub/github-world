@@ -5,7 +5,10 @@
  */
 import * as THREE from 'three';
 import type { Context } from '../core/context';
-import { DISTRICTS, FOLIAGE, LOTS, ROADS, TERRAIN } from '../core/config';
+import { COLLIDERS, DISTRICTS, FOLIAGE, LOTS, ROADS, TERRAIN } from '../core/config';
+import { registerCollider } from '../player/colliders';
+import * as arrival from './arrival';
+import * as houses from './houses';
 import { createRng } from './noise';
 import * as roads from './roads';
 import { getHeightAt } from './terrain';
@@ -212,6 +215,13 @@ function buildArrivalGate(scene: THREE.Scene): void {
     cap.rotation.y = Math.PI / 4;
     cap.castShadow = true;
     arch.add(cap);
+
+    registerCollider({
+      type: 'circle',
+      x: px,
+      z: 143,
+      radius: COLLIDERS.gatePillarRadius,
+    });
   }
 
   // Overhead lintel beam
@@ -868,6 +878,28 @@ function buildFoliage(scene: THREE.Scene): void {
     scene.add(trunks);
     if (pines.length > 0) scene.add(pineMesh);
     if (rounds.length > 0) scene.add(roundMesh);
+
+    // Register up to COLLIDERS.maxTreeColliders (300), preferring trees near roads and district pads
+    const prioritized = trees.map((t) => {
+      let minDist = roads.getDistanceToRoad(t.x, t.z);
+      for (const d of districtList) {
+        const edgeDist = Math.max(0, Math.hypot(t.x - d.x, t.z - d.z) - d.radius);
+        if (edgeDist < minDist) minDist = edgeDist;
+      }
+      return { t, minDist };
+    });
+    prioritized.sort((a, b) => a.minDist - b.minDist);
+
+    const colliderCap = Math.min(prioritized.length, COLLIDERS.maxTreeColliders);
+    for (let i = 0; i < colliderCap; i++) {
+      const { t } = prioritized[i];
+      registerCollider({
+        type: 'circle',
+        x: t.x,
+        z: t.z,
+        radius: COLLIDERS.treeRadius * t.scale,
+      });
+    }
   }
 
   // Low-poly rocks on slopes and edges
@@ -925,8 +957,12 @@ export function init(ctx: Context): void {
   buildPortfolioPlaza(ctx.scene);
   buildRepositoryTown(ctx.scene);
   buildFoliage(ctx.scene);
+  houses.init(ctx);
+  arrival.init(ctx);
 }
 
 export function update(dt: number): void {
   roads.update(dt);
+  houses.update(dt);
+  arrival.update(dt);
 }
