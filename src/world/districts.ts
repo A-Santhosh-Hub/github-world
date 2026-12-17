@@ -102,16 +102,16 @@ function createSignCanvasTexture(
 
   if (subtitle) {
     g.fillStyle = textHex;
-    g.font = `700 ${Math.round(height * 0.24)}px system-ui, -apple-system, Segoe UI, sans-serif`;
-    g.fillText(title, width / 2, height * 0.39, width - 48);
+    g.font = `700 ${Math.round(height * 0.23)}px system-ui, -apple-system, Segoe UI, sans-serif`;
+    g.fillText(title, width / 2, height * 0.39, width - 64);
 
     g.fillStyle = borderHex;
-    g.font = `600 ${Math.round(height * 0.14)}px system-ui, -apple-system, Segoe UI, sans-serif`;
-    g.fillText(subtitle, width / 2, height * 0.70, width - 48);
+    g.font = `600 ${Math.round(height * 0.135)}px system-ui, -apple-system, Segoe UI, sans-serif`;
+    g.fillText(subtitle, width / 2, height * 0.70, width - 64);
   } else {
     g.fillStyle = textHex;
     g.font = `700 ${Math.round(height * 0.28)}px system-ui, -apple-system, Segoe UI, sans-serif`;
-    g.fillText(title, width / 2, height * 0.5, width - 48);
+    g.fillText(title, width / 2, height * 0.5, width - 64);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -180,9 +180,9 @@ function buildArrivalGate(scene: THREE.Scene): void {
   const d = DISTRICTS.arrival;
   addPlazaDisc(scene, d.x, d.z, 21, 0xd8ccb4, 0.008);
 
-  // Welcome Gate Arch spanning the north exit road at (0, 146)
+  // Welcome Gate Arch spanning the north exit road at (0, 143)
   const arch = new THREE.Group();
-  arch.position.set(0, 0, 146);
+  arch.position.set(0, 0, 143);
 
   const stoneMat = new THREE.MeshStandardMaterial({ color: 0xded5c3, roughness: 0.82, flatShading: true });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x3b6e8c, roughness: 0.65, flatShading: true });
@@ -190,8 +190,8 @@ function buildArrivalGate(scene: THREE.Scene): void {
 
   const pillarX = 6.2;
   const plinthGeo = new THREE.BoxGeometry(1.7, 0.9, 1.7);
-  const colGeo = new THREE.BoxGeometry(1.15, 6.2, 1.15);
-  const capGeo = new THREE.ConeGeometry(1.05, 1.0, 4);
+  const colGeo = new THREE.BoxGeometry(1.15, 5.0, 1.15);
+  const capGeo = new THREE.ConeGeometry(1.0, 0.95, 4);
 
   for (const side of [-1, 1] as const) {
     const px = side * pillarX;
@@ -202,27 +202,27 @@ function buildArrivalGate(scene: THREE.Scene): void {
     arch.add(plinth);
 
     const col = new THREE.Mesh(colGeo, stoneMat);
-    col.position.set(px, 3.6, 0);
+    col.position.set(px, 3.0, 0);
     col.castShadow = true;
     col.receiveShadow = true;
     arch.add(col);
 
     const cap = new THREE.Mesh(capGeo, capMat);
-    cap.position.set(px, 7.2, 0);
+    cap.position.set(px, 6.0, 0);
     cap.rotation.y = Math.PI / 4;
     cap.castShadow = true;
     arch.add(cap);
   }
 
   // Overhead lintel beam
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(13.8, 2.0, 1.0), trimMat);
-  beam.position.set(0, 6.6, 0);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(13.8, 1.85, 1.0), trimMat);
+  beam.position.set(0, 5.45, 0);
   beam.castShadow = true;
   beam.receiveShadow = true;
   arch.add(beam);
 
-  const roofRidge = new THREE.Mesh(new THREE.BoxGeometry(14.3, 0.35, 1.3), capMat);
-  roofRidge.position.set(0, 7.75, 0);
+  const roofRidge = new THREE.Mesh(new THREE.BoxGeometry(14.3, 0.32, 1.3), capMat);
+  roofRidge.position.set(0, 6.52, 0);
   roofRidge.castShadow = true;
   arch.add(roofRidge);
 
@@ -236,14 +236,20 @@ function buildArrivalGate(scene: THREE.Scene): void {
     1024,
     256,
   );
-  const bannerMat = new THREE.MeshStandardMaterial({ map: welcomeTex, roughness: 0.55 });
+  const bannerMat = new THREE.MeshStandardMaterial({
+    map: welcomeTex,
+    emissiveMap: welcomeTex,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.22,
+    roughness: 0.55,
+  });
 
-  const frontBanner = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 1.75), bannerMat);
-  frontBanner.position.set(0, 6.6, 0.52);
+  const frontBanner = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 1.65), bannerMat);
+  frontBanner.position.set(0, 5.45, 0.52);
   arch.add(frontBanner);
 
-  const backBanner = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 1.75), bannerMat);
-  backBanner.position.set(0, 6.6, -0.52);
+  const backBanner = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 1.65), bannerMat);
+  backBanner.position.set(0, 5.45, -0.52);
   backBanner.rotation.y = Math.PI;
   arch.add(backBanner);
 
@@ -251,7 +257,7 @@ function buildArrivalGate(scene: THREE.Scene): void {
 
   // District name sign & directional signpost flanking spawn plaza
   addDistrictSign(scene, -7.8, 152, 0.35, 'Arrival Gate', 'Start Your City Tour', '#2f6690');
-  addDistrictSign(scene, 7.8, 152, -0.35, 'City Guide', 'NW Profile • N Gallery • NE Repos & Plaza', '#c96a4b');
+  addDistrictSign(scene, 7.8, 152, -0.35, 'City Guide', 'Profile • Gallery • Repos • Plaza', '#c96a4b');
 
   // Flanking decorative stone bollards
   const bollardGeo = new THREE.CylinderGeometry(0.24, 0.3, 0.85, 6);
@@ -760,7 +766,13 @@ function buildFoliage(scene: THREE.Scene): void {
     }
     if (blocked) continue;
 
-    const y = getHeightAt(x, z);
+    const y = Math.min(
+      getHeightAt(x, z),
+      getHeightAt(x - 1.5, z),
+      getHeightAt(x + 1.5, z),
+      getHeightAt(x, z - 1.5),
+      getHeightAt(x, z + 1.5),
+    );
     if (y > 22) continue;
 
     // Keep trees from overlapping each other too closely
@@ -785,8 +797,8 @@ function buildFoliage(scene: THREE.Scene): void {
   }
 
   if (trees.length > 0) {
-    const trunkGeo = new THREE.CylinderGeometry(0.18, 0.34, 2.0, 6);
-    trunkGeo.translate(0, 0.85, 0);
+    const trunkGeo = new THREE.CylinderGeometry(0.28, 0.44, 2.4, 6);
+    trunkGeo.translate(0, 0.72, 0);
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4b33, roughness: 0.9, flatShading: true });
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, trees.length);
     trunks.name = 'treeTrunks';
@@ -809,7 +821,7 @@ function buildFoliage(scene: THREE.Scene): void {
 
     const roundGeo = new THREE.IcosahedronGeometry(1.45, 0);
     roundGeo.scale(1.05, 0.95, 1.05);
-    roundGeo.translate(0, 2.8, 0);
+    roundGeo.translate(0, 2.55, 0);
     const roundMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, flatShading: true });
     const rounds = trees.filter((t) => !t.pine);
     const roundMesh = new THREE.InstancedMesh(roundGeo, roundMat, Math.max(1, rounds.length));
@@ -828,7 +840,7 @@ function buildFoliage(scene: THREE.Scene): void {
     let rIdx = 0;
     for (let i = 0; i < trees.length; i++) {
       const t = trees[i];
-      dummy.position.set(t.x, t.y - 0.18, t.z);
+      dummy.position.set(t.x, t.y - 0.35, t.z);
       dummy.rotation.set(0, t.rot, 0);
       dummy.scale.setScalar(t.scale);
       dummy.updateMatrix();
@@ -884,11 +896,17 @@ function buildFoliage(scene: THREE.Scene): void {
     }
     if (inDistrict) continue;
 
-    const y = getHeightAt(x, z);
+    const y = Math.min(
+      getHeightAt(x, z),
+      getHeightAt(x - 1.2, z),
+      getHeightAt(x + 1.2, z),
+      getHeightAt(x, z - 1.2),
+      getHeightAt(x, z + 1.2),
+    );
     if (y < 1.5) continue;
 
     const s = 0.6 + rng() * 1.4;
-    dummy.position.set(x, y - 0.25 * s, z);
+    dummy.position.set(x, y - 0.35 * s, z);
     dummy.rotation.set(rng() * 2, rng() * Math.PI * 2, rng() * 2);
     dummy.scale.set(s * (0.9 + rng() * 0.4), s * (0.6 + rng() * 0.4), s * (0.9 + rng() * 0.4));
     dummy.updateMatrix();

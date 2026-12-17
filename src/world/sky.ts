@@ -498,7 +498,7 @@ export function init(c: Context): void {
   ctx = c;
 
   ctx.renderer.shadowMap.enabled = true;
-  ctx.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  ctx.renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const playerMesh = ctx.scene.getObjectByName('player');
   if (playerMesh) {

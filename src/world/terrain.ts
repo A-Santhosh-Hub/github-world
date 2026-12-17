@@ -38,7 +38,7 @@ function getFlatMask(x: number, z: number): number {
     if (localMask < mask) mask = localMask;
   }
 
-  const roadEdge = ROADS.halfWidth + ROADS.sidewalkWidth;
+  const roadEdge = ROADS.halfWidth + ROADS.sidewalkWidth + 3.0;
   const roadDist = getDistanceToRoad(x, z);
   const roadMask = smoothstep(roadEdge, roadEdge + ROADS.terrainBlendWidth, roadDist);
   return Math.min(mask, roadMask);

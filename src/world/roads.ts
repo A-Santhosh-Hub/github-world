@@ -183,7 +183,23 @@ function pushQuad(
   const base = b.positions.length / 3;
   b.positions.push(x0, y0, z0, x1, y1, z1, x2, y2, z2, x3, y3, z3);
   b.normals.push(nx, ny, nz, nx, ny, nz, nx, ny, nz, nx, ny, nz);
-  b.indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+
+  // Ensure CCW winding matches intended normal (nx, ny, nz)
+  const ux = x1 - x0;
+  const uy = y1 - y0;
+  const uz = z1 - z0;
+  const vx = x2 - x0;
+  const vy = y2 - y0;
+  const vz = z2 - z0;
+  const cx = uy * vz - uz * vy;
+  const cy = uz * vx - ux * vz;
+  const cz = ux * vy - uy * vx;
+
+  if (cx * nx + cy * ny + cz * nz >= 0) {
+    b.indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  } else {
+    b.indices.push(base, base + 2, base + 1, base, base + 3, base + 2);
+  }
 }
 
 function pushTri(
@@ -196,7 +212,22 @@ function pushTri(
   const base = b.positions.length / 3;
   b.positions.push(x0, y0, z0, x1, y1, z1, x2, y2, z2);
   b.normals.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
-  b.indices.push(base, base + 1, base + 2);
+
+  const ux = x1 - x0;
+  const uy = y1 - y0;
+  const uz = z1 - z0;
+  const vx = x2 - x0;
+  const vy = y2 - y0;
+  const vz = z2 - z0;
+  const cx = uy * vz - uz * vy;
+  const cy = uz * vx - ux * vz;
+  const cz = ux * vy - uy * vx;
+
+  if (cx * nx + cy * ny + cz * nz >= 0) {
+    b.indices.push(base, base + 1, base + 2);
+  } else {
+    b.indices.push(base, base + 2, base + 1);
+  }
 }
 
 function buildGeometry(b: MeshBuilder): THREE.BufferGeometry {
@@ -207,9 +238,29 @@ function buildGeometry(b: MeshBuilder): THREE.BufferGeometry {
   return geo;
 }
 
+/** Minimum distance from (x, z) to any road segment OTHER than skipSegIdx. */
+function getDistanceToOtherRoad(x: number, z: number, skipSegIdx: number): number {
+  let minSq = Infinity;
+  for (let i = 0; i < segments.length; i++) {
+    if (i === skipSegIdx) continue;
+    const s = segments[i];
+    if (x < s.minX || x > s.maxX || z < s.minZ || z > s.maxZ) continue;
+    const vx = x - s.ax;
+    const vz = z - s.az;
+    const proj = Math.max(0, Math.min(s.length, vx * s.dirX + vz * s.dirZ));
+    const px = s.ax + s.dirX * proj;
+    const pz = s.az + s.dirZ * proj;
+    const dx = x - px;
+    const dz = z - pz;
+    const sq = dx * dx + dz * dz;
+    if (sq < minSq) minSq = sq;
+  }
+  return Math.sqrt(minSq);
+}
+
 /**
  * Builds one merged BufferGeometry for all road asphalt surfaces and one for all sidewalks,
- * avoiding coplanar overlap at intersections to prevent z-fighting.
+ * avoiding coplanar overlap at intersections and clipping sidewalks where spokes fork.
  */
 function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
   const roadB: MeshBuilder = { positions: [], normals: [], indices: [] };
@@ -225,9 +276,11 @@ function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
   // Compute chord distance where a road edge meets the circular hub perimeter
   const chordDist = Math.sqrt(rHub * rHub - hw * hw);
   const sideStart = rHub;
+  const sliceLen = 2.0;
 
   // 1. Road segment strips (trimmed cleanly to hub perimeter chord so zero coplanar overlap)
-  for (const s of segments) {
+  for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+    const s = segments[sIdx];
     if (s.length <= chordDist * 2 + 0.5) continue;
     const rx = -s.dirZ;
     const rz = s.dirX;
@@ -237,7 +290,7 @@ function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
     const bx = s.bx - s.dirX * chordDist;
     const bz = s.bz - s.dirZ * chordDist;
 
-    // Top asphalt quad (CCW from above: +Y normal)
+    // Top asphalt quad
     const aLx = ax - rx * hw;
     const aLz = az - rz * hw;
     const aRx = ax + rx * hw;
@@ -249,16 +302,47 @@ function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
 
     pushQuad(roadB, aLx, rTop, aLz, bLx, rTop, bLz, bRx, rTop, bRz, aRx, rTop, aRz, 0, 1, 0);
 
-    // Sidewalks flanking both sides of the segment (trimmed outside hub radius)
-    if (s.length > sideStart * 2 + 0.5) {
-      const sax = s.ax + s.dirX * sideStart;
-      const saz = s.az + s.dirZ * sideStart;
-      const sbx = s.bx - s.dirX * sideStart;
-      const sbz = s.bz - s.dirZ * sideStart;
+    // Sidewalks flanking both sides, sliced so we never draw sidewalk across an adjacent forked road
+    const usableLen = s.length - sideStart * 2;
+    if (usableLen <= 0.5) continue;
+    const steps = Math.max(1, Math.ceil(usableLen / sliceLen));
+    const stepD = usableLen / steps;
 
-      for (const side of [-1, 1] as const) {
-        const innerOff = hw * side;
-        const outerOff = (hw + sw) * side;
+    for (const side of [-1, 1] as const) {
+      const innerOff = hw * side;
+      const outerOff = (hw + sw) * side;
+      const midOff = (hw + sw * 0.5) * side;
+
+      for (let k = 0; k < steps; k++) {
+        const d0 = sideStart + k * stepD;
+        const d1 = sideStart + (k + 1) * stepD;
+        const dMid = (d0 + d1) * 0.5;
+
+        const mx = s.ax + s.dirX * dMid + rx * midOff;
+        const mz = s.az + s.dirZ * dMid + rz * midOff;
+        const ixMid = s.ax + s.dirX * dMid + rx * innerOff;
+        const izMid = s.az + s.dirZ * dMid + rz * innerOff;
+
+        // Skip slice if it enters another road's carriageway or any intersection hub
+        if (
+          getDistanceToOtherRoad(mx, mz, sIdx) < hw + 0.15 ||
+          getDistanceToOtherRoad(ixMid, izMid, sIdx) < hw + 0.05
+        ) {
+          continue;
+        }
+        let inHub = false;
+        for (let ni = 0; ni < nodes.length; ni++) {
+          if (Math.hypot(mx - nodes[ni].x, mz - nodes[ni].z) < rHub + 0.1) {
+            inHub = true;
+            break;
+          }
+        }
+        if (inHub) continue;
+
+        const sax = s.ax + s.dirX * d0;
+        const saz = s.az + s.dirZ * d0;
+        const sbx = s.ax + s.dirX * d1;
+        const sbz = s.az + s.dirZ * d1;
 
         const iAx = sax + rx * innerOff;
         const iAz = saz + rz * innerOff;
@@ -269,25 +353,17 @@ function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
         const oBx = sbx + rx * outerOff;
         const oBz = sbz + rz * outerOff;
 
-        if (side === 1) {
-          pushQuad(sideB, iAx, sTop, iAz, iBx, sTop, iBz, oBx, sTop, oBz, oAx, sTop, oAz, 0, 1, 0);
-          // Inner curb vertical wall facing road
-          pushQuad(sideB, iAx, bot, iAz, iBx, bot, iBz, iBx, sTop, iBz, iAx, sTop, iAz, -rx, 0, -rz);
-          // Outer curb vertical wall facing terrain
-          pushQuad(sideB, oBx, bot, oBz, oAx, bot, oAz, oAx, sTop, oAz, oBx, sTop, oBz, rx, 0, rz);
-        } else {
-          pushQuad(sideB, oAx, sTop, oAz, oBx, sTop, oBz, iBx, sTop, iBz, iAx, sTop, iAz, 0, 1, 0);
-          // Inner curb
-          pushQuad(sideB, iBx, bot, iBz, iAx, bot, iAz, iAx, sTop, iAz, iBx, sTop, iBz, rx, 0, rz);
-          // Outer curb
-          pushQuad(sideB, oAx, bot, oAz, oBx, bot, oBz, oBx, sTop, oBz, oAx, sTop, oAz, -rx, 0, -rz);
-        }
+        pushQuad(sideB, iAx, sTop, iAz, iBx, sTop, iBz, oBx, sTop, oBz, oAx, sTop, oAz, 0, 1, 0);
+        // Inner curb vertical wall facing road
+        pushQuad(sideB, iAx, bot, iAz, iBx, bot, iBz, iBx, sTop, iBz, iAx, sTop, iAz, -rx * side, 0, -rz * side);
+        // Outer curb vertical wall facing terrain
+        pushQuad(sideB, oAx, bot, oAz, oBx, bot, oBz, oBx, sTop, oBz, oAx, sTop, oAz, rx * side, 0, rz * side);
       }
     }
   }
 
   // 2. Circular intersection hubs + sidewalk corner rings between incident roads
-  const hubSegs = 24;
+  const hubSegs = 48;
   for (const n of nodes) {
     // Asphalt disc
     for (let i = 0; i < hubSegs; i++) {
@@ -320,6 +396,12 @@ function createRoadAndSidewalkMeshes(scene: THREE.Scene): void {
         }
       }
       if (blocked) continue;
+
+      const cMid = Math.cos(aMid);
+      const sMid = Math.sin(aMid);
+      const arcMidX = n.x + cMid * (rHub + sw * 0.5);
+      const arcMidZ = n.z + sMid * (rHub + sw * 0.5);
+      if (getDistanceToRoad(arcMidX, arcMidZ) < hw + 0.1) continue;
 
       const c0 = Math.cos(a0);
       const s0 = Math.sin(a0);
@@ -478,7 +560,8 @@ function createLampPosts(scene: THREE.Scene): void {
       const lx = s.ax + s.dirX * d + rx * sideOffset * side;
       const lz = s.az + s.dirZ * d + rz * sideOffset * side;
 
-      // Avoid placing lamps inside nearby road junctions or other road carriageways
+      // Avoid placing lamps inside nearby road junctions, Arrival Gate arch, or other road carriageways
+      if (Math.hypot(lx - 0, lz - 143) < 9.5) continue;
       let clear = true;
       for (const n of nodes) {
         if (Math.hypot(lx - n.x, lz - n.z) < minClearanceFromNodes) {
