@@ -53,3 +53,25 @@ export const COLORS = {
   sky: 0x9ec9ee,
   ground: 0x5b8c5a,
 } as const;
+
+/** Added for world/terrain: procedural low-poly terrain generation and outer perimeter hills. */
+export const TERRAIN = {
+  /** Deterministic PRNG / noise seed for terrain hills and props. */
+  seed: 4219,
+  /** Total side length of the terrain mesh (extends beyond WORLD.size so map edges stay hidden in fog). */
+  meshSize: 800,
+  /** Grid subdivisions along each axis (meshSize / segments = 4 m per cell). */
+  segments: 200,
+  /** Maximum height (metres) of interior rolling hills outside districts and roads. */
+  interiorHillHeight: 14,
+  /** Smooth transition width (metres) around each flat district boundary. */
+  districtBlendWidth: 24,
+  /** Half-extent (metres) where the outer perimeter mountain ring begins rising. */
+  rimStart: 192,
+  /** Width (metres) over which the perimeter mountain ring rises to full height. */
+  rimWidth: 56,
+  /** Base height (metres) of the perimeter mountain ring hiding the world boundary. */
+  rimHeight: 32,
+  /** Additional noise amplitude (metres) on the perimeter ridges. */
+  rimNoiseHeight: 16,
+} as const;
