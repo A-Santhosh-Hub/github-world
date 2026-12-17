@@ -143,3 +143,96 @@ export const SKY = {
   /** Square shadow map resolution (pixels). */
   shadowMapSize: 2048,
 } as const;
+
+/** Added for player: furthest |x| or |z| the player may reach, kept inside the rim hills (TERRAIN.rimStart). */
+export const PLAY_LIMIT = TERRAIN.rimStart - 4;
+
+/** Added for player: on-foot movement and ground-following tuning. (PLAYER.walkSpeed/runSpeed above are superseded by these.) */
+export const MOVEMENT = {
+  /** Walking speed (m/s). */
+  walkSpeed: 4,
+  /** Running speed with Shift (m/s). */
+  runSpeed: 7,
+  /** Acceleration towards the wanted velocity (m/s^2). */
+  acceleration: 22,
+  /** Deceleration when no key is held (m/s^2). */
+  friction: 28,
+  /** How quickly the avatar turns to face its movement direction (1/s). */
+  turnSharpness: 14,
+  /** Steepest climbable slope on foot (rise/run; 0.8 is about 39 degrees). */
+  maxSlope: 0.8,
+  /** How quickly the player's Y eases towards the terrain height (1/s). */
+  groundSmoothing: 20,
+  /** The player may never sink more than this far below the terrain surface (metres). */
+  groundSlack: 0.03,
+} as const;
+
+/** Added for player: procedural bike tuning (toggle with B). */
+export const BIKE = {
+  /** Top speed on a road (m/s). */
+  topSpeed: 10,
+  /** Top-speed multiplier on open grass away from roads. */
+  offRoadFactor: 0.8,
+  /** Top-speed multiplier on rough ground (hills or steep slopes). */
+  roughFactor: 0.55,
+  /** Terrain height above which ground counts as rough (metres). */
+  roughHeight: 3,
+  /** Slope magnitude above which ground counts as rough (rise/run). */
+  roughSlope: 0.3,
+  /** Throttle acceleration (m/s^2). */
+  acceleration: 6,
+  /** Braking deceleration (m/s^2). */
+  brake: 14,
+  /** Coasting drag with no throttle (m/s^2). */
+  coastDrag: 2.2,
+  /** Speed lost per second when above the current top speed (m/s^2). */
+  overspeedDrag: 5,
+  /** Maximum reverse speed (m/s). */
+  reverseSpeed: 2,
+  /** Maximum front-wheel steering angle (radians) at standstill; reduced with speed. */
+  maxSteer: 0.6,
+  /** How quickly the steering angle follows the input (1/s); lower = more momentum. */
+  steerResponse: 5,
+  /** Distance between wheel axles (metres). */
+  wheelBase: 1.1,
+  /** Maximum roll of the bike into a turn (radians). */
+  maxLean: 0.38,
+  /** Wheel radius (metres), used for the wheel-spin animation. */
+  wheelRadius: 0.34,
+  /** Steepest climbable slope on the bike (rise/run). */
+  maxSlope: 0.55,
+  /** Collision radius of the bike (metres). */
+  collisionRadius: 0.55,
+  /** Horizontal distance from the road centreline still counted as road (asphalt + sidewalk). */
+  roadWidth: ROADS.halfWidth + ROADS.sidewalkWidth,
+} as const;
+
+/** Added for player/camera: terrain-aware follow camera and pointer lock. */
+export const CAMERA_RIG = {
+  /** Follow distance while on the bike (metres). */
+  bikeDistance: 9,
+  /** Minimum height of the camera above the terrain (metres). */
+  terrainClearance: 0.6,
+  /** Closest the camera may be pulled in to avoid terrain (metres). */
+  minDistance: 1.8,
+  /** Samples along the camera boom tested against the terrain. */
+  raySamples: 6,
+  /** Pull-in speed (1/s) when terrain blocks the view. */
+  pullInRate: 25,
+  /** Release speed (1/s) when the view clears. */
+  releaseRate: 4,
+  /** Mouse sensitivity (radians per pixel) while pointer-locked. */
+  lockedSensitivity: 0.0022,
+} as const;
+
+/** Added for ui: HUD timings and minimap size. */
+export const HUD = {
+  /** How long the district toast stays (seconds). */
+  toastSeconds: 3.2,
+  /** How long the controls hint stays fully visible (seconds). */
+  hintSeconds: 10,
+  /** Fade-out time of the controls hint (seconds). */
+  hintFadeSeconds: 1.5,
+  /** Minimap edge length in CSS pixels. */
+  minimapSize: 176,
+} as const;

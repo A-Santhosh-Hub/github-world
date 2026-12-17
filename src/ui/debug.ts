@@ -1,5 +1,6 @@
 /** Debug overlay: FPS + player coordinates. Toggle with the backtick (`) key. */
 import type { Context } from '../core/context';
+import { getPlayerState } from '../player/controller';
 
 let ctx: Context;
 let el: HTMLDivElement;
@@ -28,5 +29,5 @@ export function update(dt: number): void {
   acc = 0;
   if (el.style.display === 'none') return;
   const p = ctx.player.position;
-  el.textContent = `FPS ${fps}\nX ${p.x.toFixed(1)}  Y ${p.y.toFixed(1)}  Z ${p.z.toFixed(1)}`;
+  el.textContent = `FPS ${fps}  ${getPlayerState().mode}\nX ${p.x.toFixed(1)}  Y ${p.y.toFixed(1)}  Z ${p.z.toFixed(1)}`;
 }
